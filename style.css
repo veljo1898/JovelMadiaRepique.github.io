@@ -1,11 +1,9 @@
-/* ==========================================
-   PERSONAL HUB V4
-   STYLE.CSS
-========================================== */
+/* ======================================================
+   Productivity Dashboard PWA
+   Part 2A - Base Layout & Dashboard
+====================================================== */
 
-/* ==========================
-   RESET
-========================== */
+/* ---------- CSS Reset ---------- */
 
 *{
     margin:0;
@@ -18,473 +16,403 @@ html{
 }
 
 body{
-
     font-family:Arial, Helvetica, sans-serif;
-
-    background:#f3f6fb;
-
+    background:#f4f6f9;
     color:#333;
-
     line-height:1.6;
-
     transition:.3s;
-
 }
 
-/* ==========================
-   CONTAINER
-========================== */
+/* ---------- Theme Colors ---------- */
+
+:root{
+
+    --primary:#4CAF50;
+    --primary-dark:#2E7D32;
+    --primary-light:#81C784;
+
+    --background:#f5f7fb;
+    --surface:#ffffff;
+
+    --text:#222;
+    --text-light:#666;
+
+    --border:#e2e8f0;
+
+    --shadow:
+        0 10px 25px rgba(0,0,0,.08);
+
+    --radius:16px;
+
+    --transition:.25s ease;
+
+}
+/* ---------- Dark Mode ---------- */
+
+body.dark{
+
+    --background:#0f172a;
+    --surface:#1e293b;
+
+    --text:#f1f5f9;
+    --text-light:#94a3b8;
+
+    --border:#334155;
+
+    background:var(--background);
+    color:var(--text);
+
+}
+/* ---------- Layout ---------- */
 
 .container{
 
-    width:95%;
-
-    max-width:1200px;
-
-    margin:auto;
-
-    padding:20px;
+    display:flex;
+    min-height:100vh;
 
 }
 
-/* ==========================
-   HEADER
-========================== */
+/* ---------- Sidebar ---------- */
+.sidebar{
 
-.header{
+    width:260px;
 
-    background:#2563eb;
+    background:linear-gradient(
+        180deg,
+        #4CAF50,
+        #2E7D32
+    );
 
     color:white;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+    bottom:0;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+}
+.logo{
 
     text-align:center;
 
-    padding:30px 20px;
-
-}
-
-.header h1{
-
-    font-size:32px;
-
-    margin-bottom:10px;
-
-}
-
-.header p{
-
-    margin:5px 0;
-
-}
-
-.header h2{
+    margin-bottom:30px;
 
     font-size:28px;
 
-    margin:15px 0;
+}
+
+.sidebar ul{
+
+    list-style:none;
 
 }
 
-#themeBtn{
+.sidebar li{
 
-    background:white;
-
-    color:#2563eb;
-
-    border:none;
-
-    padding:12px 22px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    font-weight:bold;
+    margin-bottom:12px;
 
 }
 
-#themeBtn:hover{
+.sidebar a,
+.sidebar button{
 
-    transform:scale(1.05);
+    display:block;
 
-}
-
-/* ==========================
-   NAVIGATION
-========================== */
-
-.navbar{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    gap:10px;
-
-    background:#1e40af;
-
-    padding:15px;
-
-    position:sticky;
-
-    top:0;
-
-    z-index:1000;
-
-}
-
-.navbar a{
-
-    color:white;
+    width:100%;
 
     text-decoration:none;
 
-    padding:10px 16px;
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:12px;
 
     border-radius:8px;
 
-    transition:.3s;
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.25s;
 
 }
 
-.navbar a:hover{
+.sidebar a:hover,
+.sidebar button:hover{
 
     background:white;
-
-    color:#1e40af;
-
-}
-/* ==========================
-   CARDS
-========================== */
-
-.card{
-
-    background:#fff;
-
-    margin:20px 0;
-
-    padding:20px;
-
-    border-radius:15px;
-
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
-
-    transition:.3s;
+    color:var(--primary);
 
 }
 
-.card:hover{
+/* ---------- Main Content ---------- */
 
-    transform:translateY(-5px);
+.content{
+
+    margin-left:260px;
+
+    width:100%;
+
+    padding:30px;
 
 }
 
-/* ==========================
-   DASHBOARD
-========================== */
+section{
+
+    margin-bottom:40px;
+
+}
+
+section h2{
+
+    margin-bottom:18px;
+
+    color:var(--primary);
+
+}
+
+/* ---------- Dashboard ---------- */
 
 .dashboard-grid{
 
     display:grid;
 
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    grid-template-columns:
+        repeat(auto-fit,minmax(260px,1fr));
 
-    gap:15px;
-
-    margin-top:20px;
-
-}
-
-.summary-card{
-
-    background:#2563eb;
-
-    color:#fff;
-
-    text-align:center;
-
-    padding:20px;
-
-    border-radius:12px;
+    gap:20px;
 
 }
 
-.summary-card h3{
+/* ---------- Cards ---------- */
+.card{
 
-    font-size:16px;
+    background:var(--surface);
 
-    margin-bottom:10px;
+    border-radius:var(--radius);
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    transition:all var(--transition);
+    animation: fadeUp .5s ease;
+}
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+        0 16px 35px rgba(0,0,0,.15);
 
 }
+/* ---------- Clock ---------- */
 
-.summary-card h2{
+#clock{
 
-    font-size:30px;
-
-}
-
-/* ==========================
-   PROFILE
-========================== */
-
-.profile-card{
-
-    text-align:center;
-
-}
-
-.profile-pic{
-
-    width:150px;
-
-    height:150px;
-
-    border-radius:50%;
-
-    object-fit:cover;
-
-    border:5px solid #2563eb;
-
-    margin-bottom:15px;
-
-}
-
-.profile-card h2{
-
-    color:#2563eb;
-
-    margin-bottom:10px;
-
-}
-
-.welcome-text{
-
-    margin-top:15px;
-
-    font-style:italic;
-
-    color:#666;
-
-}
-
-/* ==========================
-   QUICK ACTIONS
-========================== */
-
-.quick-actions{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:10px;
-
-    justify-content:center;
-
-    margin-top:20px;
-
-}
-
-.quick-actions button{
-
-    background:#2563eb;
-
-    color:white;
-
-    border:none;
-
-    padding:12px 18px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.quick-actions button:hover{
-
-    background:#1e40af;
-
-    transform:scale(1.05);
-
-}
-/* ==========================
-   FORM ELEMENTS
-========================== */
-
-input,
-textarea{
-
-    width:100%;
-
-    padding:12px;
-
-    margin:10px 0;
-
-    border:1px solid #ccc;
-
-    border-radius:10px;
-
-    font-size:16px;
-
-    outline:none;
-
-}
-
-textarea{
-
-    min-height:150px;
-
-    resize:vertical;
-
-}
-
-/* ==========================
-   BUTTONS
-========================== */
-
-button{
-
-    background:#2563eb;
-
-    color:white;
-
-    border:none;
-
-    padding:12px 18px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    transition:.3s;
-
-}
-
-button:hover{
-
-    background:#1e40af;
-
-    transform:scale(1.03);
-
-}
-
-/* ==========================
-   TO-DO LIST
-========================== */
-
-#taskList{
-
-    list-style:none;
-
-    margin-top:20px;
-
-}
-
-#taskList li{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:12px;
-
-    margin-bottom:10px;
-
-    background:#f8f9fa;
-
-    border-radius:10px;
-
-}
-
-.completed{
-
-    text-decoration:line-through;
-
-    opacity:.6;
-
-}
-
-.complete-btn{
-
-    background:#22c55e;
-
-    margin-right:8px;
-
-}
-
-.delete-btn{
-
-    background:#ef4444;
-
-}
-
-/* ==========================
-   HEALTH TRACKER
-========================== */
-
-#health h3{
-
-    margin:15px 0;
-
-}
-
-#health label{
-
-    display:block;
-
-    margin:12px 0;
-
-}
-
-#medicineStatus{
+    font-size:38px;
 
     font-weight:bold;
 
-    margin-top:10px;
+    color:var(--primary);
+
+    margin-bottom:10px;
 
 }
 
-/* ==========================
-   NOTES
-========================== */
+#date{
 
-#notesArea{
+    color:var(--text-light);
 
+}
+
+/* ---------- Greeting ---------- */
+
+#greeting{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+/* ---------- Dashboard Stats ---------- */
+
+.stats{
+
+    list-style:none;
+
+}
+
+.stats li{
+
+    padding:10px 0;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.stats li:last-child{
+
+    border-bottom:none;
+
+}
+
+.stats span{
+
+    float:right;
+
+    background:rgba(76,175,80,.15);
+
+    color:var(--primary);
+
+    font-weight:bold;
+
+    font-size:18px;
+
+    min-width:70px;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+/* ---------- Card Animation ---------- */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================================
+   Part 2B - Forms, Buttons, Tasks, Notes & Goals
+====================================================== */
+
+/* ---------- Input Groups ---------- */
+
+.input-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.input-group input,
+.input-group select,
+textarea{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:2px solid var(--border);
+
+    border-radius:12px;
+
+    padding:12px 15px;
+
+    font-size:16px;
+
+    transition:all .2s;
+
+}
+textarea{
     width:100%;
-
+    resize:vertical;
     min-height:180px;
+}
+.input-group input:focus,
+.input-group select:focus,
+textarea:focus{
 
-    padding:15px;
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(76,175,80,.15);
+
+}
+/* ---------- Buttons ---------- */
+
+button,
+.button{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    border:none;
 
     border-radius:10px;
 
-    border:1px solid #ccc;
+    padding:12px 18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:all .2s ease;
 
 }
-/* ==========================
-   EXPENSE TRACKER
-========================== */
+button:hover,
+.button:hover{
 
+    background:var(--primary-dark);
+
+    transform:translateY(-2px);
+
+}
+button:active{
+
+    transform:scale(.97);
+
+}
+/* ---------- Lists ---------- */
+
+#taskList,
+#goalList,
+#learningList,
 #expenseList{
 
     list-style:none;
 
-    margin-top:20px;
+    padding:0;
+
+    margin:0;
 
 }
 
+#taskList li,
+#goalList li,
+#learningList li,
 #expenseList li{
 
     display:flex;
@@ -493,234 +421,482 @@ button:hover{
 
     align-items:center;
 
-    padding:12px;
-
-    margin-bottom:10px;
-
-    background:#f8f9fa;
-
-    border-radius:10px;
-
-    border-left:5px solid #22c55e;
-
-}
-
-#expenseTotal{
-
-    color:#16a34a;
-
-    font-weight:bold;
-
-    font-size:24px;
-
-}
-
-/* ==========================
-   POMODORO TIMER
-========================== */
-
-#timer{
-
-    text-align:center;
-
-    font-size:60px;
-
-    color:#2563eb;
-
-    margin:20px 0;
-
-    font-weight:bold;
-
-}
-
-.timer-buttons{
-
-    display:flex;
-
-    justify-content:center;
-
     gap:15px;
 
-    flex-wrap:wrap;
+    padding:18px;
+
+    margin-bottom:14px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-left:6px solid var(--primary);
+
+    border-radius:14px;
+
+    transition:all .25s ease;
 
 }
 
-/* ==========================
-   GOAL TRACKER
-========================== */
+#taskList li:hover,
+#goalList li:hover,
+#learningList li:hover,
+#expenseList li:hover{
 
-#goalList{
+    transform:translateX(6px);
 
-    list-style:none;
-
-    margin-top:20px;
-
-}
-
-#goalList li{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:12px;
-
-    margin-bottom:10px;
-
-    background:#f8f9fa;
-
-    border-radius:10px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
 
 }
 
-#goalStats{
+/* ---------- Search Boxes ---------- */
 
-    margin-top:15px;
-
-    font-weight:bold;
-
-    color:#2563eb;
-
-}
-/* ==========================
-   CALENDAR
-========================== */
-
-#calendarContainer{
-
-    display:grid;
-
-    grid-template-columns:repeat(7,1fr);
-
-    gap:10px;
-
-    margin-top:20px;
-
-}
-
-.calendar-day{
-
-    background:#f8f9fa;
-
-    padding:15px;
-
-    text-align:center;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    font-weight:bold;
-
-}
-
-.calendar-day:hover{
-
-    background:#2563eb;
-
-    color:white;
-
-}
-
-/* ==========================
-   WEATHER
-========================== */
-
-.weather-card{
-
-    text-align:center;
-
-    padding:20px;
-
-}
-
-#temperature{
-
-    font-size:48px;
-
-    color:#2563eb;
-
-    margin-bottom:10px;
-
-}
-
-#weatherStatus{
-
-    font-size:18px;
-
-    color:#666;
-
-}
-
-/* ==========================
-   PORTFOLIO
-========================== */
-
-.portfolio-links{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    gap:15px;
-
-    margin-top:20px;
-
-}
-
-.portfolio-links a{
-
-    text-decoration:none;
-
-}
-
-/* ==========================
-   SETTINGS
-========================== */
-
-#settings label{
-
-    display:block;
-
-    margin-top:15px;
-
-    margin-bottom:5px;
-
-    font-weight:bold;
-
-}
-
-#themeColor{
+#taskSearch,
+#goalSearch,
+#learningSearch,
+#jobSearch{
 
     width:100%;
 
-    height:50px;
+    margin-bottom:15px;
 
-    border:none;
+    padding:12px 15px;
 
-    cursor:pointer;
+    border:2px solid var(--border);
+
+    border-radius:12px;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    transition:all .25s ease;
 
 }
 
-/* ==========================
-   FOOTER
-========================== */
+#taskSearch:focus,
+#goalSearch:focus,
+#learningSearch:focus,
+#jobSearch:focus{
 
-footer{
+    border-color:var(--primary);
 
-    background:#1e40af;
+    box-shadow:0 0 0 4px rgba(76,175,80,.15);
 
-    color:white;
+}
+/* ---------- Completed Items ---------- */
 
+.completed{
+
+    opacity:.55;
+
+    text-decoration:line-through;
+
+    filter:grayscale(40%);
+
+}
+/* ---------- Action Buttons ---------- */
+
+.actions{
+
+    display:flex;
+
+    gap:8px;
+
+}
+.actions button{
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+/* ---------- Notes ---------- */
+
+#notesInput{
+
+    margin-bottom:15px;
+
+}
+
+/* ---------- Goals ---------- */
+
+.goal-progress{
+
+    width:100%;
+
+    margin-top:10px;
+
+}
+
+/* ---------- Small Text ---------- */
+
+.small-text{
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+    margin-top:10px;
+
+}
+/* ======================================================
+   Part 2C - Expense, Water, Learning & Job Tracker
+====================================================== */
+
+/* ---------- Expense Tracker ---------- */
+
+#expenseTotalDisplay{
+    color:var(--primary);
+    font-size:28px;
+    font-weight:bold;
+}
+
+#expenseList li span{
+    font-weight:bold;
+    color:var(--primary);
+}
+
+/* ---------- Water Tracker ---------- */
+
+#water .card{
     text-align:center;
+}
 
+#water p{
+    font-size:20px;
+    margin:15px 0;
+}
+
+#waterGoal{
+    width:100px;
+    text-align:center;
+}
+
+#waterProgress{
+
+    width:100%;
+
+    height:26px;
+
+    border:none;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+/* Chrome / Edge */
+#waterProgress::-webkit-progress-bar{
+    background:#ddd;
+    border-radius:20px;
+}
+
+#waterProgress::-webkit-progress-value{
+    background:var(--primary);
+    border-radius:20px;
+}
+
+/* Firefox */
+#waterProgress::-moz-progress-bar{
+    background:var(--primary);
+}
+
+/* ---------- Learning Tracker ---------- */
+
+#learningList li{
+    align-items:center;
+}
+
+/* ---------- Job Tracker ---------- */
+
+#jobTable{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+#jobTable th{
+    background:var(--primary);
+    color:#fff;
+    padding:12px;
+    text-align:left;
+}
+
+#jobTable td{
+    padding:12px;
+    border:1px solid var(--border);
+    background:var(--surface);
+}
+
+#jobTable tr:nth-child(even){
+    background:rgba(0,0,0,.03);
+}
+
+#jobTable tr:hover td{
+    background:rgba(76,175,80,.08);
+}
+
+/* ---------- Status Badges ---------- */
+
+.status{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    color:#fff;
+}
+
+.status.applied{
+    background:#2196F3;
+}
+
+.status.interview{
+    background:#FF9800;
+}
+
+.status.exam{
+    background:#9C27B0;
+}
+
+.status.offer{
+    background:#4CAF50;
+}
+
+.status.rejected{
+    background:#F44336;
+}
+/* ======================================================
+   Part 2D - Footer, Responsive & Utilities
+====================================================== */
+
+/* ---------- Footer ---------- */
+
+.footer{
+    text-align:center;
     padding:25px;
+    margin-top:40px;
+    color:var(--text-light);
+    border-top:1px solid var(--border);
+}
 
-    margin-top:40
-    
+/* ---------- Utility Classes ---------- */
+
+.hidden{
+    display:none;
+}
+
+.center{
+    text-align:center;
+}
+
+.mt-10{
+    margin-top:10px;
+}
+
+.mt-20{
+    margin-top:20px;
+}
+
+.mb-10{
+    margin-bottom:10px;
+}
+
+.mb-20{
+    margin-bottom:20px;
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary-dark);
+
+}
+/* ---------- Responsive (Tablet) ---------- */
+
+@media (max-width:992px){
+
+    .sidebar{
+        width:220px;
+    }
+
+    .content{
+        margin-left:220px;
+        padding:20px;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    }
+
+    #jobTable{
+        font-size:14px;
+    }
+
+}
+
+/* ---------- Responsive (Mobile) ---------- */
+
+@media (max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:15px;
+    }
+
+    .content{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .sidebar ul{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+    }
+
+    .sidebar li{
+        margin:0;
+        flex:1 1 calc(50% - 8px);
+    }
+
+    .sidebar a,
+    .sidebar button{
+        text-align:center;
+        font-size:14px;
+        padding:10px;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .input-group{
+        flex-direction:column;
+    }
+
+    .button-group{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+} /* ← closes the 768px media query */
+
+/* ---------- Small Phones ---------- */
+
+@media (max-width:480px){
+
+    body{
+        font-size:15px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    section h2{
+        color:var(--primary);
+        margin-bottom:18px;
+        font-size:28px;
+        font-weight:700;
+    }
+
+    .card{
+        padding:16px;
+    }
+
+    #clock{
+        font-size:30px;
+    }
+
+} /* ← closes the 480px media query */
+/* =====================================================
+   Profile
+===================================================== */
+
+.profile-image{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #4CAF50;
+    margin-bottom:15px;
+}
+
+.center{
+    text-align:center;
+}
+
+#profile .input-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+#profile label{
+    font-weight:bold;
+}
+
+#profile input,
+#profile textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+#profile textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+#changePhotoBtn,
+#saveProfileBtn{
+    margin-top:10px;
+}
+
+#profileImage{
+    margin:0 auto 15px;
+    display:block;
+}

@@ -1,365 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Productivity Dashboard</title>
 
-    <title>Personal Hub V4</title>
-
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
 </head>
 
 <body>
 
-    <!-- ==========================
-         HEADER
-    =========================== -->
+<div class="container">
 
-    <header class="header">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-        <h1 id="welcomeTitle">Welcome, Jhovel 👋</h1>
+        <h2 class="logo">
+            Productivity
+        </h2>
 
-        <p id="date"></p>
+        <nav>
 
-        <h2 id="clock">00:00:00</h2>
+<ul>
 
-        <button id="themeBtn">
+    <li>
+        <a href="#profile">👤 My Profile</a>
+    </li>
+
+    <li>
+        <a href="#dashboard">🏠 Dashboard</a>
+    </li>
+  
+<li>
+    <a href="#achievements">🏆 Achievements</a>
+</li>
+    <li>
+  
+        <a href="#tasks">✅ Tasks</a>
+    </li>
+
+    <li>
+        <a href="#notes">📝 Notes</a>
+    </li>
+
+    <li>
+        <a href="#goals">🎯 Goals</a>
+    </li>
+
+    <li>
+        <a href="#expenses">💰 Expenses</a>
+    </li>
+
+    <li>
+        <a href="#water">💧 Water</a>
+    </li>
+
+    <li>
+        <a href="#learning">📚 Learning</a>
+    </li>
+
+    <li>
+        <a href="#jobs">💼 Job Tracker</a>
+    </li>
+
+    <li>
+        <a href="#backup">💾 Backup</a>
+    </li>
+
+    <li>
+        <button id="themeToggle">
             🌙 Dark Mode
         </button>
+    </li>
 
-    </header>
+</ul>
 
-    <!-- ==========================
-         NAVIGATION
-    =========================== -->
+        </nav>
 
-    <nav class="navbar">
+    </aside>
 
-        <a href="#dashboard">🏠 Dashboard</a>
+    <!-- Main Content -->
+    <main class="content">
+<!-- Profile -->
+<section id="profile">
 
-        <a href="#todo">📝 Tasks</a>
+    <h2>👤 My Profile</h2>
 
-        <a href="#health">💧 Health</a>
+    <div class="card">
 
-        <a href="#notes">📒 Notes</a>
+        <div class="center">
+  
+<img
+    id="profileImage"
+    class="profile-image"
+    src="icons/my-photo.png"
+    alt="Profile Picture"
+>
 
-        <a href="#expenses">💰 Expenses</a>
+            <button id="changePhotoBtn">
+                📷 Change Photo
+            </button>
 
-        <a href="#pomodoro">⏱ Timer</a>
+            <input
+                type="file"
+                id="profileUpload"
+                accept="image/*"
+                hidden
+            >
 
-        <a href="#goals">🎯 Goals</a>
-
-        <a href="#calendar">📅 Calendar</a>
-
-        <a href="#portfolio">💼 Portfolio</a>
-
-        <a href="#settings">⚙️ Settings</a>
-
-    </nav>
-
-    <main class="container">
-      
-      <!-- ==========================
-     DASHBOARD
-========================== -->
-
-<section class="card" id="dashboard">
-
-    <h2>📊 Dashboard</h2>
-
-    <div class="dashboard-grid">
-
-        <div class="summary-card">
-            <h3>Tasks</h3>
-            <h2 id="taskCount">0</h2>
         </div>
 
-        <div class="summary-card">
-            <h3>Water</h3>
-            <h2 id="waterSummary">0 🥛</h2>
+        <div class="input-group">
+            <label>Name</label>
+            <input
+                type="text"
+                id="profileName"
+                placeholder="Your name"
+            >
         </div>
 
-        <div class="summary-card">
-            <h3>Medicine</h3>
-            <h2 id="medicineSummary">❌</h2>
+        <div class="input-group">
+            <label>Occupation</label>
+            <input
+                type="text"
+                id="profileOccupation"
+                placeholder="Occupation"
+            >
         </div>
 
-        <div class="summary-card">
-            <h3>Habits</h3>
-            <h2 id="habitSummary">0 / 4</h2>
+        <div class="input-group">
+            <label>Email</label>
+            <input
+                type="email"
+                id="profileEmail"
+                placeholder="Email"
+            >
         </div>
 
-    </div>
-
-</section>
-
-<!-- ==========================
-     PROFILE
-========================== -->
-
-<section class="card profile-card" id="profile">
-
-    <img
-        src="images/profile.jpg"
-        alt="Profile"
-        class="profile-pic">
-
-    <h2>Jhovel Madia Repique</h2>
-
-    <p>🎓 BSIT Graduate</p>
-
-    <p>💻 Aspiring Web Developer</p>
-
-    <p>📍 San Pedro, Laguna</p>
-
-    <p class="welcome-text">
-        Welcome back! Build something amazing today.
-    </p>
-
-</section>
-
-<!-- ==========================
-     QUICK ACTIONS
-========================== -->
-
-<section class="card">
-
-    <h2>⚡ Quick Actions</h2>
-
-    <div class="quick-actions">
-
-        <button onclick="scrollToSection('todo')">
-            📝 Tasks
-        </button>
-
-        <button onclick="scrollToSection('health')">
-            💧 Health
-        </button>
-
-        <button onclick="scrollToSection('expenses')">
-            💰 Expenses
-        </button>
-
-        <button onclick="scrollToSection('portfolio')">
-            💼 Portfolio
-        </button>
-
-    </div>
-
-</section>
-<!-- ==========================
-     TO-DO LIST
-========================== -->
-
-<section class="card" id="todo">
-
-    <h2>📝 To-Do List</h2>
-
-    <input
-        type="text"
-        id="taskInput"
-        placeholder="Enter a new task...">
-
-    <button onclick="addTask()">
-        ➕ Add Task
-    </button>
-
-    <input
-        type="text"
-        id="searchTask"
-        placeholder="🔍 Search tasks..."
-        onkeyup="searchTask()">
-
-    <ul id="taskList"></ul>
-
-</section>
-
-<!-- ==========================
-     HEALTH TRACKER
-========================== -->
-
-<section class="card" id="health">
-
-    <h2>💧
-    <!-- ==========================
-     EXPENSE TRACKER
-========================== -->
-
-<section class="card" id="expenses">
-
-    <h2>💰 Expense Tracker</h2>
-
-    <input
-        type="text"
-        id="expenseName"
-        placeholder="Expense name">
-
-    <input
-        type="number"
-        id="expenseAmount"
-        placeholder="Amount">
-
-    <button onclick="addExpense()">
-        ➕ Add Expense
-    </button>
-
-    <h3>
-        Total:
-        <span id="expenseTotal">₱0.00</span>
-    </h3>
-
-    <ul id="expenseList"></ul>
-
-</section>
-
-<!-- ==========================
-     POMODORO TIMER
-========================== -->
-
-<section class="card" id="pomodoro">
-
-    <h2>⏱ Pomodoro Timer</h2>
-
-    <h1 id="timer">25:00</h1>
-
-    <div class="timer-buttons">
-
-        <button onclick="startTimer()">
-            ▶ Start
-        </button>
-
-        <button onclick="pauseTimer()">
-            ⏸ Pause
-        </button>
-
-        <button onclick="resetTimer()">
-            🔄 Reset
-        </button>
-
-    </div>
-    <!-- ==========================
-     CALENDAR
-========================== -->
-
-<section class="card" id="calendar">
-
-    <h2>📅 Calendar</h2>
-
-    <h3 id="monthYear"></h3>
-
-    <div id="calendarContainer"></div>
-
-</section>
-
-<!-- ==========================
-     WEATHER
-========================== -->
-
-<section class="card" id="weather">
-
-    <h2>🌤 Weather</h2>
-
-    <div class="weather-card">
-
-        <h2 id="temperature">--°C</h2>
-
-        <p id="weatherStatus">
-            Weather information will appear here.
-        </p>
-
-        <button onclick="getWeather()">
-            🔄 Refresh Weather
-        </button>
-
-    </div>
-
-</section>
-
-<!-- ==========================
-     PORTFOLIO
-========================== -->
-
-<section class="card" id="portfolio">
-
-    <h2>💼 My Portfolio</h2>
+        <div class="input-group">
+            <label>Location</label>
+            <input
+                type="text"
+                id="profileLocation"
+                placeholder="Location"
+            >
+        </div>
+
+        <div class="input-group">
+            <label>Personal Goal</label>
+            <input
+                type="text"
+                id="profileGoal"
+                placeholder="Your biggest goal"
+            >
+        </div>
+
+        <div class="input-group">
+<label>Bio</label>
+
+<textarea
+    id="profileBio"
+    placeholder="Tell something about yourself..."
+></textarea>
+
+<button id="saveProfileBtn">
+    💾 Save Profile
+</button>
+
+<div class="profile-progress">
 
     <p>
-        Visit my projects and profiles.
+        Profile Completion:
+        <strong id="profilePercent">0%</strong>
     </p>
 
-    <div class="portfolio-links">
+    <progress
+        id="profileProgress"
+        value="0"
+        max="100">
+    </progress>
 
-        <a href="https://github.com/" target="_blank">
-            <button>💻 GitHub</button>
-        </a>
+</div>
 
-        <a href="https://www.linkedin.com/" target="_blank">
-            <button>💼 LinkedIn</button>
-        </a>
+</section>
+        <!-- Dashboard -->
+        <section id="dashboard">
 
-        <a href="#">
-            <button>🌐 Portfolio</button>
-        </a>
+            <h1>
+                Productivity Dashboard
+            </h1>
 
-        <a href="mailto:your@email.com">
-            <button>📧 Email</button>
-        </a>
+            <div class="dashboard-grid">
+
+                <div class="card">
+
+                    <h2>🕒 Clock</h2>
+
+                    <div id="clock">
+                        00:00:00
+                    </div>
+
+                    <div id="date">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>👋 Greeting</h2>
+
+                    <p id="greeting">
+                        Welcome!
+                    </p>
+
+                </div>
+
+<div class="card">
+
+    <h2>📊 Overview</h2>
+<ul class="stats">
+
+    <li>
+        Tasks Completed
+        <span id="taskCount">0/0</span>
+    </li>
+
+    <li>
+        Notes
+        <span id="noteCount">0</span>
+    </li>
+
+    <li>
+        Goals Completed
+        <span id="goalCount">0/0</span>
+    </li>
+
+    <li>
+        Expenses
+        ₱<span id="expenseTotal">0.00</span>
+    </li>
+
+    <li>
+        Water Progress
+        <span id="waterCount">0/0</span>
+    </li>
+
+    <li>
+        Learning
+        <span id="learningCount">0</span>
+    </li>
+
+    <li>
+        Jobs
+        <span id="jobCount">0</span>
+    </li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+<section id="achievements">
+
+    <h2>🏆 Achievements</h2>
+
+    <div class="card">
+
+        <ul id="achievementList"></ul>
+
+    </div>
+
+</section>
+                <!-- Tasks -->
+        <section id="tasks">
+
+            <h2>✅ Tasks</h2>
+
+            <div class="card">
+<input
+    type="text"
+    id="taskSearch"
+    placeholder="🔍 Search tasks..."
+>
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                    >
+
+                    <button id="addTaskBtn">
+                        Add Task
+                    </button>
+                </div>
+
+                <ul id="taskList">
+                    <!-- Tasks appear here -->
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- Notes -->
+        <section id="notes">
+
+            <h2>📝 Notes</h2>
+
+            <div class="card">
+
+                <textarea
+                    id="notesInput"
+                    rows="8"
+                    placeholder="Write your notes here..."
+                ></textarea>
+
+                <div class="button-group">
+
+                    <button id="saveNotesBtn">
+                        Save Notes
+                    </button>
+
+                    <button id="clearNotesBtn">
+                        Clear Notes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- Goals -->
+<section id="goals">
+
+    <h2>🎯 Goals</h2>
+
+    <div class="card">
+
+        <input
+            type="text"
+            id="goalSearch"
+            placeholder="🔍 Search goals..."
+        >
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                id="goalInput"
+                placeholder="Enter a new goal..."
+            >
+
+            <button id="addGoalBtn">
+                Add Goal
+            </button>
+
+        </div>
+
+        <ul id="goalList">
+            <!-- Goals appear here -->
+        </ul>
+
+    </div>
+
+</section>
+                <!-- Expense Tracker -->
+        <section id="expenses">
+
+            <h2>💰 Expense Tracker</h2>
+
+            <div class="card">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="expenseName"
+                        placeholder="Expense name"
+                    >
+
+                    <input
+                        type="number"
+                        id="expenseAmount"
+                        placeholder="Amount"
+                        min="0"
+                        step="0.01"
+                    >
+
+                    <button id="addExpenseBtn">
+                        Add Expense
+                    </button>
+
+                </div>
+
+                <ul id="expenseList">
+                    <!-- Expenses appear here -->
+                </ul>
+
+                <h3>
+                    Total: ₱<span id="expenseTotalDisplay">0.00</span>
+                </h3>
+
+            </div>
+
+        </section>
+
+
+<!-- Water Tracker -->
+<section id="water">
+
+    <h2>💧 Water Tracker</h2>
+
+    <div class="card">
+
+        <div class="input-group">
+
+            <label for="waterGoal">Daily Goal:</label>
+
+            <input
+                type="number"
+                id="waterGoal"
+                min="1"
+                value="8"
+            >
+
+            <button id="saveWaterGoalBtn">
+                Save Goal
+            </button>
+
+        </div>
+
+        <p>
+            Progress:
+            <strong>
+                <span id="waterGlasses">0</span> /
+                <span id="waterGoalDisplay">8</span>
+                glasses
+            </strong>
+        </p>
+
+        <progress
+            id="waterProgress"
+            value="0"
+            max="8">
+        </progress>
+
+        <div class="button-group">
+
+            <button id="addWaterBtn">
+                +1 Glass
+            </button>
+
+            <button id="removeWaterBtn">
+                -1 Glass
+            </button>
+
+            <button id="resetWaterBtn">
+                Reset
+            </button>
+
+        </div>
 
     </div>
 
 </section>
 
-<!-- ==========================
-     SETTINGS
-========================== -->
+        <!-- Learning Tracker -->
+        <section id="learning">
 
-<section class="card" id="settings">
+            <h2>📚 Learning Tracker</h2>
 
-    <h2>⚙️ Settings</h2>
-
-    <label>Your Name</label>
+<div class="card">
 
     <input
         type="text"
-        id="userName"
-        placeholder="Enter your name">
+        id="learningSearch"
+        placeholder="🔍 Search learning..."
+    >
 
-    <br><br>
+    <div class="input-group">
 
-    <label>Theme Color</label>
+        <input
+            type="text"
+            id="learningInput"
+            placeholder="What did you learn today?"
+        >
 
-    <input
-        type="color"
-        id="themeColor"
-        value="#2563eb">
+        <button id="addLearningBtn">
+            Add
+        </button>
 
-    <br><br>
+    </div>
 
-    <button onclick="saveSettings()">
-        💾 Save Settings
-    </button>
+    <ul id="learningList"></ul>
 
-</section>
+</div>
+        </section>
 
-</main>
+        <!-- Job Tracker -->
+        <section id="jobs">
 
-<!-- ==========================
-     FOOTER
-========================== -->
+            <h2>💼 Job Tracker</h2>
 
-<footer>
+            <div class="card">
 
-    <p>© 2026 Personal Hub V4</p>
+                <div class="input-group">
+<input
+    type="text"
+    id="jobSearch"
+    placeholder="🔍 Search jobs..."
+>
+                    <input
+                        type="text"
+                        id="companyInput"
+                        placeholder="Company Name"
+                    >
 
-    <p>Made with ❤️ by Jhovel Madia Repique</p>
+                    <input
+                        type="text"
+                        id="positionInput"
+                        placeholder="Position"
+                    >
 
-</footer>
+                    <select id="statusInput">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <button id="addJobBtn">
+                        Add Job
+                    </button>
+
+                </div>
+
+                <table id="jobTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        <!-- Job entries appear here -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+                <!-- Backup & Restore -->
+        <section id="backup">
+
+            <h2>💾 Backup & Restore</h2>
+
+            <div class="card">
+
+                <div class="button-group">
+
+                    <button id="backupBtn">
+                        📥 Download Backup
+                    </button>
+
+                    <label for="restoreInput" class="button">
+                        📤 Restore Backup
+                    </label>
+
+                    <input
+                        type="file"
+                        id="restoreInput"
+                        accept=".json"
+                        hidden
+                    >
+
+                </div>
+
+                <p class="small-text">
+                    Download your data as a JSON file and restore it anytime.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                Productivity Dashboard PWA © 2026
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
 
 <script src="app.js"></script>
 
 </body>
-
 </html>
